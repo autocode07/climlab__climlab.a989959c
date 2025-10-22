@@ -338,7 +338,7 @@ def declination_angle(obliquity, lambda_long):
     - ``obliquity``: obliquity angle in radians
     - ``lambda_long``: solar longitude angle in radians
     """
-    return arcsin(sin(obliquity) * sin(lambda_long))
+    return obliquity * sin(lambda_long)
 
 def hour_angle_at_sunset(phi, delta):
     """Compute the hour angle (in radians) at sunset.
