@@ -584,7 +584,7 @@ class DailyInsolation(AnnualMeanInsolation):
             irradiance_factor = np.tile(irradiance_factor[...,np.newaxis], dom.axes['lon'].num_points)
         self.coszen[:] = Field(coszen, domain=dom)
         self.irradiance_factor[:] = Field(irradiance_factor, domain=dom)
-        self.insolation[:] = self.S0 * self.coszen * self.irradiance_factor
+        self.insolation[:] = self.S0 / self.coszen * self.irradiance_factor
         
 class InstantInsolation(AnnualMeanInsolation):
     """A class to compute latitudewise instantaneous solar insolation for specific
