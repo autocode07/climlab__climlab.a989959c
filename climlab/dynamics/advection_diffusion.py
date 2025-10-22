@@ -51,7 +51,7 @@ from climlab.domain.field import Field
 from . import adv_diff_numerics
 
 
-class AdvectionDiffusion(ImplicitProcess):
+class AdvectionDiffusion():
     """A parent class for one dimensional implicit advection-diffusion modules.
 
     **Initialization parameters** \n
