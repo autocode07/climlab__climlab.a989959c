@@ -111,29 +111,6 @@ class Attr(Mapping):
 
         return self._constructor(merge(other, self), self._configuration())
 
-    def _build(self, obj):
-        """
-        Conditionally convert an object to allow for recursive mapping
-        access.
-
-        obj: An object that was a key-value pair in the mapping. If obj
-            is a mapping, self._constructor(obj, self._configuration())
-            will be called. If obj is a non-string/bytes sequence, and
-            self._sequence_type is not None, the obj will be converted
-            to type _sequence_type and build will be called on its
-            elements.
-        """
-        if isinstance(obj, Mapping):
-            obj = self._constructor(obj, self._configuration())
-        elif (isinstance(obj, Sequence) and
-              not isinstance(obj, (six.string_types, six.binary_type))):
-            sequence_type = getattr(self, '_sequence_type', None)
-
-            if sequence_type:
-                obj = sequence_type(self._build(element) for element in obj)
-
-        return obj
-
     @classmethod
     def _valid_name(cls, key):
         """
